@@ -7,8 +7,8 @@ terraform {
   }
   # backend "azurerm" {
   #   resource_group_name  = "rg-terraform-state"
-  #   storage_account_name = "neeraj-storage"
-  #   container_name       = "neeraj-storage-container"
+  #   storage_account_name = "neerajstorage12345"
+  #   container_name       = "abc"
   #   key                  = "terraform.tfstate"
 
   # }
