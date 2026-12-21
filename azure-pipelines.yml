@@ -1,0 +1,67 @@
+pool: neeraj-agent
+
+stages:
+- stage: Terraforminit
+  jobs:
+  - job:
+    steps:
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'init'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/environments/dev/'
+        backendServiceArm: 'neeraj-agent'
+        backendAzureRmStorageAccountName: 'neeraj-backend'
+        backendAzureRmContainerName: 'neeraj-backend-container'
+        backendAzureRmKey: 'terraform.tfstate'
+
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'validate'
+
+- stage: Terraformplan
+  jobs:
+  - job:
+    steps:
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'init'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/environments/dev/'
+        backendServiceArm: 'neeraj-agent'
+        backendAzureRmStorageAccountName: 'neeraj-backend'
+        backendAzureRmContainerName: 'neeraj-backend-container'
+        backendAzureRmKey: 'terraform.tfstate'
+
+
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'plan'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/environments/dev/'
+        environmentServiceNameAzureRM: 'neeraj-agent'
+
+- stage: Terraformapply
+  jobs:
+  - job:
+    steps:
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'init'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/environments/dev/'
+        backendServiceArm: 'neeraj-agent'
+        backendAzureRmStorageAccountName: 'neeraj-backend'
+        backendAzureRmContainerName: 'neeraj-backend-container'
+        backendAzureRmKey: 'terraform.tfstate'
+
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'apply'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/environments/dev/'
+        environmentServiceNameAzureRM: 'neeraj-agent'
+
+        
+
